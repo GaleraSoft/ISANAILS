@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#db2777"/>
+    <title>Isa Nails - Arte y Cuidado de Uñas</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        
+        .butterfly-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+            opacity: 0.2;
+        }
+        .butterfly {
+            position: absolute;
+            color: #db2777;
+            animation: fly 15s linear infinite;
+        }
+        @keyframes fly {
+            0% { transform: translate(-50px, 100vh) rotate(0deg); }
+            100% { transform: translate(100vw, -100px) rotate(20deg); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes rotate {
+            to { transform: rotate(360deg); }
+        }
+        .animated-border-glow {
+            position: relative;
+            padding: 3px;
+            overflow: hidden;
+        }
+        .animated-border-glow::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            border-radius: inherit;
+            background: conic-gradient(from 180deg, #db2777, #fbcfe8, #db2777);
+            animation: rotate 4s linear infinite;
+        }
+        .animated-border-glow > * {
+            position: relative;
+            z-index: 1;
+        }
+        .fade-in-up {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        .modal-content {
+            transition: all 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .butterfly-corner {
+            color: #db2777;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-50 to-rose-100 flex items-center justify-center min-h-screen sm:p-4">
+
+    <div class="butterfly-container">
+        <i data-lucide="butterfly" class="butterfly" style="top: 20%; left: 10%; animation-delay: 0s; width: 40px; height: 40px;"></i>
+        <i data-lucide="butterfly" class="butterfly" style="top: 60%; left: 80%; animation-delay: 5s; width: 30px; height: 30px;"></i>
+        <i data-lucide="butterfly" class="butterfly" style="top: 10%; left: 70%; animation-delay: 8s; width: 50px; height: 50px;"></i>
+    </div>
+
+    <div class="w-full max-w-sm bg-white sm:rounded-3xl sm:shadow-2xl p-6 md:p-8 border-t-4 border-pink-500 relative">
+        
+        <i data-lucide="butterfly" class="absolute top-4 left-4 w-6 h-6 butterfly-corner rotate-[-45deg]"></i>
+        <i data-lucide="butterfly" class="absolute bottom-4 right-4 w-6 h-6 butterfly-corner rotate-[135deg]"></i>
+
+        <header class="flex flex-col items-center text-center">
+            <div class="relative fade-in-up w-32 h-32" style="animation-delay: 100ms;">
+                <div class="w-full h-full rounded-full animated-border-glow">
+                    <img 
+                        src="https://i.postimg.cc/pXzmZP1R/manicure-pedicure-pink-nails-260nw-2723982651.webp" 
+                        alt="Isa Nails" 
+                        class="w-full h-full rounded-full object-cover"
+                        onerror="this.onerror=null; this.src='https://placehold.co/128x128/db2777/FFFFFF?text=IN';"
+                    >
+                </div>
+            </div>
+            <h1 class="text-4xl font-bold text-slate-800 mt-6 fade-in-up" style="animation-delay: 200ms;">Isa Nails</h1>
+            <p class="text-pink-600 font-medium text-lg fade-in-up" style="animation-delay: 300ms;">Uñas & Arte Profesional</p>
+            <p class="text-slate-500 mt-3 text-sm max-w-xs fade-in-up" style="animation-delay: 400ms;">
+                Transformando tus manos en pequeñas obras de arte. Diseño exclusivo y cuidado profesional.
+            </p>
+        </header>
+
+        <main class="mt-8 space-y-4 fade-in-up" style="animation-delay: 500ms;">
+            <a href="https://wa.me/573146114386" class="flex items-center justify-center p-4 bg-gradient-to-r from-pink-300 to-rose-300 text-white rounded-xl hover:from-pink-400 hover:to-rose-400 transition-all duration-200 shadow-lg shadow-pink-200 font-bold group">
+                <i data-lucide="message-circle" class="w-5 h-5 mr-3 group-hover:scale-110 transition-transform"></i>
+                <span>Escríbeme al WhatsApp</span>
+            </a>
+
+            <div class="grid grid-cols-1 gap-3">
+                <a href="tel:+573146114386" class="flex items-center p-4 bg-white border border-pink-100 rounded-xl hover:border-pink-300 hover:shadow-md transition-all duration-200 group">
+                    <div class="p-2 bg-pink-50 rounded-lg mr-4">
+                        <i data-lucide="phone" class="w-5 h-5 text-pink-500 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <span class="text-slate-700 font-semibold">314 611 4386</span>
+                </a>
+                <a href="mailto:Achicanoyisa@gmail.com" class="flex items-center p-4 bg-white border border-pink-100 rounded-xl hover:border-pink-300 hover:shadow-md transition-all duration-200 group">
+                    <div class="p-2 bg-pink-50 rounded-lg mr-4">
+                        <i data-lucide="mail" class="w-5 h-5 text-pink-500 group-hover:scale-110 transition-transform"></i>
+                    </div>
+                    <span class="text-slate-700 font-semibold truncate">Achicanoyisa@gmail.com</span>
+                </a>
+            </div>
+        </main>
+
+        <footer class="mt-8 flex flex-col gap-3 fade-in-up" style="animation-delay: 600ms;">
+            <button id="services-btn" class="flex items-center justify-center w-full bg-gradient-to-r from-pink-500 to-rose-500 text-white font-bold py-4 px-4 rounded-xl hover:from-pink-600 hover:to-rose-600 transition-all duration-200 hover:scale-105 shadow-lg shadow-pink-200">
+                <i data-lucide="sparkles" class="w-5 h-5 mr-3"></i>Ver Servicios
+            </button>
+            <button id="save-contact-btn" class="flex items-center justify-center w-full bg-white text-pink-600 font-bold py-4 px-4 rounded-xl border-2 border-pink-200 hover:bg-pink-50 transition-all duration-200">
+                <i data-lucide="user-plus" class="w-5 h-5 mr-3"></i>Guardar Contacto
+            </button>
+            <button id="show-qr-btn" class="flex items-center justify-center w-full bg-gradient-to-r from-purple-400 to-pink-400 text-white font-bold py-4 px-4 rounded-xl hover:from-purple-500 hover:to-pink-500 transition-all duration-200 hover:scale-105 shadow-lg shadow-purple-200">
+                 <i data-lucide="qr-code" class="w-5 h-5 mr-3"></i>Compartir QR
+            </button>
+        </footer>
+    </div>
+    
+    <div id="services-modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+        <div class="modal-content bg-white rounded-2xl shadow-xl max-w-md w-full relative scale-95 opacity-0 flex flex-col max-h-[80vh]">
+            <div class="p-6 border-b border-slate-100 flex justify-between items-center">
+                <h2 class="text-2xl font-bold text-slate-800">Nuestros Servicios</h2>
+                <button id="close-services-modal-btn" class="text-slate-400 hover:text-slate-600"><i data-lucide="x"></i></button>
+            </div>
+            <div class="overflow-y-auto p-6 space-y-4">
+                <!-- Servicio 1 -->
+                <div class="p-4 border border-pink-100 rounded-xl bg-pink-50/50">
+                    <img src="https://i.postimg.cc/pXzmZP1R/manicure-pedicure-pink-nails-260nw-2723982651.webp" alt="Manicura Rusa" class="w-full h-40 object-cover object-center rounded-lg mb-3" onerror="this.onerror=null; this.src='https://placehold.co/400x200/db2777/FFFFFF?text=Servicio';">
+                    <h3 class="font-bold text-pink-700">Manicura Rusa & Perfección</h3>
+                    <p class="text-slate-600 text-sm">Limpieza profunda y acabados impecables.</p>
+                </div>
+                <!-- Servicio 2 -->
+                <div class="p-4 border border-pink-100 rounded-xl bg-pink-50/50">
+                    <div class="grid grid-cols-2 gap-2 mb-3">
+                        <img src="https://i.postimg.cc/dQxqTgsR/81f17d6c0371974d5d7d26f874ed9b66.jpg" alt="Nail Art 1" class="w-full h-32 object-cover object-center rounded-lg bg-pink-100" onerror="this.onerror=null; this.src='https://placehold.co/200x200/db2777/FFFFFF?text=Diseño';">
+                        <img src="13e60a76d3aa6fa1bd8c3bb442ec68f3_2.jpg" alt="Nail Art 2" class="w-full h-32 object-cover object-center rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/200x200/db2777/FFFFFF?text=Diseño';">
+                    </div>
+                    <h3 class="font-bold text-pink-700">Nail Art Aesthetic & Viral</h3>
+                    <p class="text-slate-600 text-sm">Diseños de tendencia: Aura nails, minimalismo y glitter.</p>
+                </div>
+                <!-- Servicio 3 -->
+                <div class="p-4 border border-pink-100 rounded-xl bg-pink-50/50">
+                    <div class="grid grid-cols-2 gap-2 mb-3">
+                        <img src="https://i.postimg.cc/9MP7fC5Y/8c9239b4fae76ec87625aabbfd236247.jpg" alt="Uñas Encapsuladas 1" class="w-full h-32 object-cover object-center rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/200x200/db2777/FFFFFF?text=Encapsuladas';">
+                        <img src="3e6233c278a37869b59c5aee3b255c98_2.jpg" alt="Uñas Encapsuladas 2" class="w-full h-32 object-cover object-center rounded-lg" onerror="this.onerror=null; this.src='https://placehold.co/200x200/db2777/FFFFFF?text=Encapsuladas';">
+                    </div>
+                    <h3 class="font-bold text-pink-700">Uñas Encapsuladas</h3>
+                    <p class="text-slate-600 text-sm">Brillos, flores secas y texturas únicas.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="qr-modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+        <div class="modal-content bg-white rounded-2xl shadow-xl max-w-xs w-full relative text-center scale-95 opacity-0 p-6">
+            <h2 class="text-xl font-bold text-slate-800 mb-4">Código QR</h2>
+            <div id="qrcode" class="flex justify-center mb-4"></div>
+            <button id="close-qr-modal-btn" class="mt-4 w-full text-slate-400 hover:text-slate-600 py-2">Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            
+            document.querySelectorAll('[data-lucide="butterfly"]').forEach(el => {
+                el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c1.2-1.2 3-2 5-2 2.8 0 5 2.2 5 5 0 2.8-2.2 5-5 5-2 0-3.8-.8-5-2"/><path d="M12 12c-1.2-1.2-3-2-5-2-2.8 0-5 2.2-5 5 0 2.8 2.2 5 5 5 2 0 3.8-.8 5-2"/><path d="M12 12v6"/><path d="M12 8c0-1.6 1.4-3 3-3"/></svg>';
+            });
+
+            const setupModal = (modalId, openBtnId, closeBtnId) => {
+                const modal = document.getElementById(modalId);
+                const openBtn = document.getElementById(openBtnId);
+                const closeBtn = modal.querySelector(closeBtnId);
+                const modalContent = modal.querySelector('.modal-content');
+                const open = () => {
+                    modal.classList.remove('hidden');
+                    setTimeout(() => modalContent.classList.remove('scale-95', 'opacity-0'), 10);
+                };
+                const close = () => {
+                    modalContent.classList.add('scale-95', 'opacity-0');
+                    setTimeout(() => modal.classList.add('hidden'), 300);
+                };
+                if (openBtn) openBtn.addEventListener('click', open);
+                if (closeBtn) closeBtn.addEventListener('click', close);
+                modal.addEventListener('click', (e) => e.target === modal && close());
+            };
+
+            setupModal('services-modal', 'services-btn', '#close-services-modal-btn');
+            setupModal('qr-modal', 'show-qr-btn', '#close-qr-modal-btn');
+
+            new QRCode(document.getElementById("qrcode"), { text: window.location.href, width: 192, height: 192 });
+
+            document.getElementById('save-contact-btn').addEventListener('click', () => {
+                const vCard = `BEGIN:VCARD\nVERSION:3.0\nFN:Isa Nails\nTEL;TYPE=CELL:3146114386\nEMAIL:Achicanoyisa@gmail.com\nEND:VCARD`;
+                const blob = new Blob([vCard], { type: 'text/vcard' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = 'Isa_Nails.vcf'; a.click();
+            });
+        });
+    </script>
+</body>
+</html>
